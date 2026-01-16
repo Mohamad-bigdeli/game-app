@@ -17,7 +17,6 @@
 ### User entity :
 - ID
 - Phone number
-- Avatar
 - Name
 - Password
 
