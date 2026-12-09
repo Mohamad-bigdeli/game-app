@@ -1,0 +1,46 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+  external_labels:
+    monitor: "game-app"
+
+rule_files:
+  - "alert.rules"
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - "alertmanager:9093"
+
+scrape_configs:
+
+  # Go application
+  - job_name: "app"
+    scrape_interval: 5s
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - "host.docker.internal:8000"
+
+  # Prometheus itself
+  - job_name: "prometheus"
+    scrape_interval: 5s
+    static_configs:
+      - targets:
+          - "localhost:9090"
+
+  # Docker containers
+  - job_name: "cadvisor"
+    scrape_interval: 5s
+    static_configs:
+      - targets:
+          - "cadvisor:8080"
+
+  # Host metrics
+  - job_name: "node-exporter"
+    scrape_interval: 5s
+    static_configs:
+      - targets:
+          - "node-exporter:9100"

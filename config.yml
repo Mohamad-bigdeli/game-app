@@ -1,0 +1,32 @@
+#application:
+#  graceful_shutdown_timeout:
+
+http_server:
+  port: 8000 
+
+auth:
+  jwt_sign_key: secretoo7t0lk2o20
+  access_expiration_time: 1h
+  refresh_expiration_time: 24h
+  access_subject: access
+  refresh_subject: refresh
+
+mysql:
+  host: localhost
+  port: 3308
+  db_name: gameapp_db
+  username: gameapp
+  password: gameappt0lk2o20
+
+matching:
+  waiting_timeout: "2m"
+
+presence:
+  presence_prefix: "presence"
+  presence_expiration_time: "60m"
+
+redis:
+  host: localhost
+  port: 6379
+  password: ""
+  db: 0
